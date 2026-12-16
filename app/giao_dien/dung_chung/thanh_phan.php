@@ -15,5 +15,5 @@ function meta($r){echo '<div class="meta">'.icon('clock').$r['minutes'].' phút 
 function saveButton($r){
     $link=$_GET;$link['id']=$r['id'];?>
     <form method="post" class="save" action="?<?=e(http_build_query($link))?>"><?php csrf()?>
-    <button aria-label="<?=$r['liked']?'Bỏ yêu thích':'Lưu yêu thích'?>" class="<?=$r['liked']?'liked':''?>"><?=icon('heart')?></button></form>
+    <button type="submit" name="action" value="toggle" aria-label="<?=$r['liked']?'Bỏ yêu thích':'Lưu yêu thích'?>" class="<?=$r['liked']?'liked':''?>"><?=icon('heart')?></button></form>
 <?php } ?>
