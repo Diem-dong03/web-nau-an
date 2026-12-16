@@ -1,7 +1,3 @@
-<?php
-if ($featured) require __DIR__.'/carousel.php';
-$heading=match($page){'saved'=>'Món yêu thích','mine'=>'Món của tôi',default=>$q!==''?'Kết quả tìm kiếm':'Khám phá công thức'};
-?>
 <h2 id="list"><?=$heading?></h2>
 <div class="filters"><?php foreach(array_merge([''],$categories) as $c):?>
 <a class="<?=$cat===$c?'chosen':''?>" href="?<?=e(http_build_query(['p'=>$page,'cat'=>$c,'q'=>$q]))?>#list"><?=e($c?:'Tất cả')?></a>

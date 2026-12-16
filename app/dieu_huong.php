@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__.'/session.php';
-require __DIR__.'/database/connection.php';
-require __DIR__.'/helpers.php';
-require __DIR__.'/controllers/auth.php';
-require __DIR__.'/controllers/editor.php';
-require __DIR__.'/controllers/favorites.php';
-require __DIR__.'/controllers/catalog.php';
+require __DIR__.'/phien_dang_nhap.php';
+require __DIR__.'/co_so_du_lieu/ket_noi.php';
+require __DIR__.'/ham_dung_chung.php';
+require __DIR__.'/xu_ly/tai_khoan.php';
+require __DIR__.'/xu_ly/cong_thuc.php';
+require __DIR__.'/xu_ly/yeu_thich.php';
+require __DIR__.'/xu_ly/tim_kiem.php';
 
 $categories=['Món mặn','Hải sản','Rau củ','Mì & cơm','Món canh','Tráng miệng','Khác'];
 $page=(string)($_GET['p']??'home');
@@ -37,14 +37,18 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     }
 }
 
+// Chỉ nạp các trang đã khai báo tại đây.
 $view = match ($page) {
-    'login', 'register' => 'auth',
-    'edit' => 'editor',
-    'detail' => 'detail',
-    default => 'catalog',
+    'login'    => 'tai_khoan/dang_nhap',
+    'register' => 'tai_khoan/dang_ky',
+    'edit'     => $id ? 'cong_thuc/sua' : 'cong_thuc/them',
+    'detail'   => 'cong_thuc/chi_tiet',
+    'saved'    => 'yeu_thich/danh_sach',
+    'mine'     => 'cong_thuc/cua_toi',
+    default    => 'trang_chu/kham_pha',
 };
 
-if ($view === 'catalog') {
+if (in_array($view, ['trang_chu/kham_pha', 'yeu_thich/danh_sach', 'cong_thuc/cua_toi'], true)) {
     $featured = $page === 'home' && $q === '' && $cat === '' ? featuredRecipes() : [];
     $recipes = listRecipes($select, $uid, $page, $cat, $q);
 }

@@ -9,4 +9,4 @@ function query($sql,...$args){
     return $stmt;
 }
 $db->exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000');
-require __DIR__.'/initialize.php';
+require __DIR__.'/khoi_tao.php';

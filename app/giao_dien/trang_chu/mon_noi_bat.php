@@ -7,4 +7,4 @@
 </section><?php endforeach?>
 <div class="controls"><button aria-label="Món trước" onclick="slide(-1)">‹</button><button aria-label="Món sau" onclick="slide(1)">›</button></div>
 </div>
-<script src="carousel.js" defer></script>
+<script src="chuyen_anh.js" defer></script>
